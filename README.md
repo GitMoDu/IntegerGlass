@@ -1,11 +1,6 @@
-# IntegerGlass
-
-[![License](https://img.shields.io/github/license/GitMoDu/IntegerGlass)](LICENSE)
-[![Arduino library](https://img.shields.io/badge/Arduino-library-00979D?logo=arduino&logoColor=white)](library.properties)
+![Embedded Graphics Framework](https://github.com/GitMoDu/IntegerGlass/blob/master/media/banner.jpg)
 
 IntegerGlass is a compile-time graphics framework and cooperative display engine for embedded systems.
-
-![Embedded Graphics Framework](https://github.com/GitMoDu/IntegerGlass/blob/master/media/logo_splash_multi_screen.gif)
 
 It provides the pieces needed to build real interfaces on microcontroller displays:
 
@@ -21,6 +16,9 @@ It provides the pieces needed to build real interfaces on microcontroller displa
 - Bitmask, bitmap and vector graphics
 - Text and icon rendering
 - Reusable interface modules
+
+
+![Embedded Graphics Framework](https://github.com/GitMoDu/IntegerGlass/blob/master/media/logo_splash_multi_screen.gif)
 
 [Video: Framework Showcase demo on Youtube.](https://www.youtube.com/watch?v=DonDuvwlY5M)
 
