@@ -1,4 +1,4 @@
-![Embedded Graphics Framework](https://github.com/GitMoDu/IntegerGlass/blob/master/media/banner.jpg)
+![IntegerGlass - Embedded Graphics Framework](https://github.com/GitMoDu/IntegerGlass/blob/master/media/banner.jpg)
 
 IntegerGlass is a compile-time graphics framework and cooperative display engine for embedded systems.
 
