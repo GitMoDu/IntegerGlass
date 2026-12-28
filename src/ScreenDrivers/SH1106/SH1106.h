@@ -26,38 +26,40 @@ namespace SH1106
 		PushAddress = 0x10,
 		DisplayOn = 0xAF
 	};
-}
 
-namespace SH1106_128x64
-{
-	static constexpr uint8_t Width = 128;
-	static constexpr uint8_t Height = 64;
-
-	static constexpr uint8_t PageStartOffset = 2;
-	static constexpr uint8_t Pages = (Height + 7) / 8;
-	static constexpr uint8_t PageChunkSize = Width;
-
-	enum class CommandEnum : uint8_t
+	namespace Panel128x64
 	{
-		PushPage1 = (uint8_t)SH1106::CommandEnum::PushAddress + ((SH1106_128x64::PageStartOffset) >> 4),
-		PushPage2 = (SH1106_128x64::PageStartOffset) & 0x0F,
-	};
-}
+		static constexpr uint8_t Width = 128;
+		static constexpr uint8_t Height = 64;
+		static constexpr uint8_t PageStartOffset = 0;
+		static constexpr uint8_t Pages = (Height + 7) / 8;
+		static constexpr uint8_t PageChunkSize = Width;
 
-namespace SH1106_132x64
-{
-	static constexpr uint8_t Width = SH1106::Width;
-	static constexpr uint8_t Height = SH1106::Height;
+		enum class CommandEnum : uint8_t
+		{
+			PushPage1 = (uint8_t)SH1106::CommandEnum::PushAddress + (PageStartOffset >> 4),
+			PushPage2 = PageStartOffset & 0x0F,
+		};
+	}
 
-	// Full-width RAM, start at column 0
-	static constexpr uint8_t PageStartOffset = 0;
-	static constexpr uint8_t Pages = (Height + 7) / 8;
-	static constexpr uint8_t PageChunkSize = Width;
-
-	enum class CommandEnum : uint8_t
+	namespace Panel132x64
 	{
-		PushPage1 = (uint8_t)SH1106::CommandEnum::PushAddress + ((SH1106_132x64::PageStartOffset) >> 4),
-		PushPage2 = (SH1106_132x64::PageStartOffset) & 0x0F,
-	};
+		static constexpr uint8_t Width = SH1106::Width;
+		static constexpr uint8_t Height = SH1106::Height;
+
+		// Column offset for visual panel testing.
+		static constexpr uint8_t PageStartOffset = 2;
+		static constexpr uint8_t Pages = (Height + 7) / 8;
+		static constexpr uint8_t PageChunkSize = Width;
+
+		enum class CommandEnum : uint8_t
+		{
+			PushPage1 = (uint8_t)SH1106::CommandEnum::PushAddress + (PageStartOffset >> 4),
+			PushPage2 = PageStartOffset & 0x0F,
+		};
+	}
 }
+
+namespace SH1106_128x64 = SH1106::Panel128x64;
+namespace SH1106_132x64 = SH1106::Panel132x64;
 #endif

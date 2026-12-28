@@ -5,6 +5,7 @@
 #include "ScreenDrivers/ScreenDriverSSD1306_SPI.h"
 #include "ScreenWrappers/FrameWrapperSSD1306.h"
 
+#include "ScreenDrivers/ScreenDriverSH1106_I2C.h"
 #include "ScreenDrivers/ScreenDriverSH1106_SPI.h"
 #include "ScreenDrivers/ScreenDriverSH1107_I2C.h"
 

@@ -110,10 +110,10 @@ namespace IntegerGlass
 		const uint8_t pinRST,
 		const uint32_t spiSpeed = 4000000>
 	class ScreenDriverSH1106_128x64x1_SPI
-		: public AbstractScreenDriverSH1106_SPI<SH1106_128x64::Width, SH1106_128x64::Height, SH1106_128x64::PageStartOffset, pinCS, pinDC, pinRST, spiSpeed>
+		: public AbstractScreenDriverSH1106_SPI<SH1106::Panel128x64::Width, SH1106::Panel128x64::Height, SH1106::Panel128x64::PageStartOffset, pinCS, pinDC, pinRST, spiSpeed>
 	{
 	private:
-		using BaseClass = AbstractScreenDriverSH1106_SPI<SH1106_128x64::Width, SH1106_128x64::Height, SH1106_128x64::PageStartOffset, pinCS, pinDC, pinRST, spiSpeed>;
+		using BaseClass = AbstractScreenDriverSH1106_SPI<SH1106::Panel128x64::Width, SH1106::Panel128x64::Height, SH1106::Panel128x64::PageStartOffset, pinCS, pinDC, pinRST, spiSpeed>;
 
 	public:
 		ScreenDriverSH1106_128x64x1_SPI(IntegerGlass::SpiType& spi) : BaseClass(spi) {}
@@ -135,10 +135,10 @@ namespace IntegerGlass
 		const uint8_t pinRST,
 		const uint32_t spiSpeed = SH1106::SpiMaxSpeed>
 	class ScreenDriverSH1106_132x64x1_SPI
-		: public AbstractScreenDriverSH1106_SPI<SH1106_132x64::Width, SH1106_132x64::Height, SH1106_132x64::PageStartOffset, pinCS, pinDC, pinRST, spiSpeed>
+		: public AbstractScreenDriverSH1106_SPI<SH1106::Panel132x64::Width, SH1106::Panel132x64::Height, SH1106::Panel132x64::PageStartOffset, pinCS, pinDC, pinRST, spiSpeed>
 	{
 	private:
-		using BaseClass = AbstractScreenDriverSH1106_SPI<SH1106_132x64::Width, SH1106_132x64::Height, SH1106_132x64::PageStartOffset, pinCS, pinDC, pinRST, spiSpeed>;
+		using BaseClass = AbstractScreenDriverSH1106_SPI<SH1106::Panel132x64::Width, SH1106::Panel132x64::Height, SH1106::Panel132x64::PageStartOffset, pinCS, pinDC, pinRST, spiSpeed>;
 
 	public:
 		ScreenDriverSH1106_132x64x1_SPI(IntegerGlass::SpiType& spi) : BaseClass(spi) {}
@@ -189,11 +189,11 @@ namespace IntegerGlass
 
 			CommandStart(Settings);
 			SpiInstance.transfer((uint8_t)SH1106::CommandEnum::PushPage);
-			SpiInstance.transfer((uint8_t)SH1106_128x64::CommandEnum::PushPage1);
-			SpiInstance.transfer((uint8_t)SH1106_128x64::CommandEnum::PushPage2);
+			SpiInstance.transfer((uint8_t)SH1106::Panel128x64::CommandEnum::PushPage1);
+			SpiInstance.transfer((uint8_t)SH1106::Panel128x64::CommandEnum::PushPage2);
 
 			digitalWrite(pinDC, HIGH);
-			SpiTransfer(&frameBuffer[0], SH1106_128x64::PageChunkSize);
+			SpiTransfer(&frameBuffer[0], SH1106::Panel128x64::PageChunkSize);
 			CommandEnd();
 			PushIndex++;
 
@@ -204,15 +204,15 @@ namespace IntegerGlass
 		{
 			CommandStart(Settings);
 			SpiInstance.transfer((uint8_t)SH1106::CommandEnum::PushPage + PushIndex);
-			SpiInstance.transfer((uint8_t)SH1106_128x64::CommandEnum::PushPage1);
-			SpiInstance.transfer((uint8_t)SH1106_128x64::CommandEnum::PushPage2);
+			SpiInstance.transfer((uint8_t)SH1106::Panel128x64::CommandEnum::PushPage1);
+			SpiInstance.transfer((uint8_t)SH1106::Panel128x64::CommandEnum::PushPage2);
 
 			digitalWrite(pinDC, HIGH);
-			SpiTransfer(&frameBuffer[(uint_least16_t)PushIndex * SH1106_128x64::PageChunkSize], SH1106_128x64::PageChunkSize);
+			SpiTransfer(&frameBuffer[(uint_least16_t)PushIndex * SH1106::Panel128x64::PageChunkSize], SH1106::Panel128x64::PageChunkSize);
 			CommandEnd();
 			PushIndex++;
 
-			return PushIndex < SH1106_128x64::Pages;
+			return PushIndex < SH1106::Panel128x64::Pages;
 		}
 	};
 
@@ -247,11 +247,11 @@ namespace IntegerGlass
 
 			CommandStart(Settings);
 			SpiInstance.transfer((uint8_t)SH1106::CommandEnum::PushPage);
-			SpiInstance.transfer((uint8_t)SH1106_132x64::CommandEnum::PushPage1);
-			SpiInstance.transfer((uint8_t)SH1106_132x64::CommandEnum::PushPage2);
+			SpiInstance.transfer((uint8_t)SH1106::Panel132x64::CommandEnum::PushPage1);
+			SpiInstance.transfer((uint8_t)SH1106::Panel132x64::CommandEnum::PushPage2);
 
 			digitalWrite(pinDC, HIGH);
-			SpiTransfer(&frameBuffer[0], SH1106_132x64::PageChunkSize);
+			SpiTransfer(&frameBuffer[0], SH1106::Panel132x64::PageChunkSize);
 			CommandEnd();
 			PushIndex++;
 
@@ -262,15 +262,15 @@ namespace IntegerGlass
 		{
 			CommandStart(Settings);
 			SpiInstance.transfer((uint8_t)SH1106::CommandEnum::PushPage + PushIndex);
-			SpiInstance.transfer((uint8_t)SH1106_132x64::CommandEnum::PushPage1);
-			SpiInstance.transfer((uint8_t)SH1106_132x64::CommandEnum::PushPage2);
+			SpiInstance.transfer((uint8_t)SH1106::Panel132x64::CommandEnum::PushPage1);
+			SpiInstance.transfer((uint8_t)SH1106::Panel132x64::CommandEnum::PushPage2);
 
 			digitalWrite(pinDC, HIGH);
-			SpiTransfer(&frameBuffer[(uint_least16_t)PushIndex * SH1106_132x64::PageChunkSize], SH1106_132x64::PageChunkSize);
+			SpiTransfer(&frameBuffer[(uint_least16_t)PushIndex * SH1106::Panel132x64::PageChunkSize], SH1106::Panel132x64::PageChunkSize);
 			CommandEnd();
 			PushIndex++;
 
-			return PushIndex < SH1106_132x64::Pages;
+			return PushIndex < SH1106::Panel132x64::Pages;
 		}
 	};
 
@@ -406,7 +406,7 @@ namespace IntegerGlass
 		const uint32_t spiSpeed = SH1106::SpiMaxSpeed,
 		const uint32_t pushSleepDuration = 0>
 	using ScreenDriverSH1106_128x64x1_SPI_Dma =
-		AbstractScreenDriverSH1106_SPI_DMA<SH1106_128x64::Width, SH1106_128x64::Height, SH1106_128x64::PageStartOffset,
+		AbstractScreenDriverSH1106_SPI_DMA<SH1106::Panel128x64::Width, SH1106::Panel128x64::Height, SH1106::Panel128x64::PageStartOffset,
 		pinCS, pinDC, pinRST, spiSpeed, pushSleepDuration>;
 
 	template<const uint8_t pinCS = UINT8_MAX,
@@ -415,7 +415,7 @@ namespace IntegerGlass
 		const uint32_t spiSpeed = SH1106::SpiMaxSpeed,
 		const uint32_t pushSleepDuration = 0>
 	using ScreenDriverSH1106_132x64x1_SPI_Dma =
-		AbstractScreenDriverSH1106_SPI_DMA<SH1106_132x64::Width, SH1106_132x64::Height, SH1106_132x64::PageStartOffset,
+		AbstractScreenDriverSH1106_SPI_DMA<SH1106::Panel132x64::Width, SH1106::Panel132x64::Height, SH1106::Panel132x64::PageStartOffset,
 		pinCS, pinDC, pinRST, spiSpeed, pushSleepDuration>;
 
 #endif
