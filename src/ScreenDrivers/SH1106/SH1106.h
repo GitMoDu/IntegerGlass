@@ -31,9 +31,18 @@ namespace SH1106
 	{
 		static constexpr uint8_t Width = 128;
 		static constexpr uint8_t Height = 64;
-		static constexpr uint8_t PageStartOffset = 0;
+		static constexpr uint8_t PageStartOffset = 2;
 		static constexpr uint8_t Pages = (Height + 7) / 8;
 		static constexpr uint8_t PageChunkSize = Width;
+
+		enum ColumnOffsetEnum : uint8_t
+		{
+			Column0 = 0,
+			Column1 = 1,
+			Column2 = 2,
+			Column3 = 3,
+			Column4 = 4
+		};
 
 		enum class CommandEnum : uint8_t
 		{
