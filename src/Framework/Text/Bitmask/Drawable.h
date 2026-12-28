@@ -143,7 +143,7 @@ namespace IntegerGlass
 							}
 						}
 
-					
+
 						void SetText(char* text, const bool refreshLayout = true)
 						{
 							TextData = text;
@@ -323,8 +323,8 @@ namespace IntegerGlass
 							dimension_t,
 							GlyphSourceType::DataSourceType,
 							GlyphStyle::UseTransparency, GlyphStyle::TransparentColor,
-						GlyphStyle::ScaleX, GlyphStyle::ScaleY, GlyphStyle::TransformOrder,
-						SourceShaderType, ColorShaderType, TransformShaderType, BlendMode>;
+							GlyphStyle::ScaleX, GlyphStyle::ScaleY, GlyphStyle::TransformOrder,
+							SourceShaderType, ColorShaderType, TransformShaderType, BlendMode>;
 						using Walker = typename IntegerSignal::TypeTraits::TypeConditional::conditional_type<
 							TemplateTextMonospaceWalker,
 							TemplateTextWalker,
@@ -430,7 +430,7 @@ namespace IntegerGlass
 								[this](const char character)
 								{
 									TextData[TextIndex++] = character;
-								}, Framework::DataSourceTypeEnum::Ram);
+								});
 							TextData[TextIndex] = static_cast<char>(AsciiDefinition::Control::NUL);
 
 							RefreshAlignment();
