@@ -50,6 +50,18 @@ namespace IntegerGlass
 					FpsText() : Base() {}
 					~FpsText() = default;
 
+					void SetBounds(const int16_t, const int16_t, const int16_t, const int16_t) {}
+					void SetTranslation(const int16_t, const int16_t) {}
+					bool IsVisible() const { return true; }
+					int16_t GetBoundsWidth() const { return ParentLayout::Width(); }
+					int16_t GetBoundsHeight() const { return ParentLayout::Height(); }
+					int16_t GetBoundsLeft() const { return ParentLayout::X(); }
+					int16_t GetBoundsTop() const { return ParentLayout::Y(); }
+					int16_t GetBoundsRight() const { return ParentLayout::X() + ParentLayout::Width(); }
+					int16_t GetBoundsBottom() const { return ParentLayout::Y() + ParentLayout::Height(); }
+					int16_t GetTranslationX() const { return 0; }
+					int16_t GetTranslationY() const { return 0; }
+
 					DrawableType& Drawable()
 					{
 						return FpsDrawable;
