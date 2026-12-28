@@ -324,6 +324,7 @@ IntegerGlass currently includes drivers for common OLED and LCD controllers, inc
 - SH1107
 - SSD1331
 - SSD1351
+- ST7567
 - ST7735
 - ST7789
 - ST7789T3
