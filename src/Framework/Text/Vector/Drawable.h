@@ -373,6 +373,8 @@ namespace IntegerGlass
 							TextDrawer.SetKerningWidth(width);
 						}
 
+						bool IsVisible() const { return TextDrawer.IsVisible(); }
+
 						void Draw(IFrameBuffer* frame)
 						{
 							TextDrawer.Draw(frame);
